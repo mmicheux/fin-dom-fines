@@ -1,5 +1,5 @@
 import fp from 'fastify-plugin';
-import { PrismaClient } from '../generated/prisma';
+import { PrismaClient } from '@prisma/client';
 
 async function prismaPlugin(fastify, options) {
   const prisma = new PrismaClient();

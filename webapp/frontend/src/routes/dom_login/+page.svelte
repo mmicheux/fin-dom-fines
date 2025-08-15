@@ -1,7 +1,7 @@
 <script>
   import { goto } from '$app/navigation';
 
-  let username = '';
+  let email = '';
   let password = '';
   let errorMessage = '';
 
@@ -13,7 +13,7 @@
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ email, password }),
       });
 
       const data = await response.json();
@@ -22,7 +22,7 @@
         // Store token (e.g., in localStorage or a store)
         localStorage.setItem('jwt', data.token);
         console.log('Login successful', data);
-        goto('/dom/dashboard'); // Redirect to DOM dashboard
+        goto('/dom_dashboard'); // Redirect to DOM dashboard
       } else {
         errorMessage = data.message || 'Login failed';
       }
@@ -45,11 +45,11 @@
 
     <form on:submit|preventDefault={handleLogin} class="space-y-4">
       <div>
-        <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+        <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
         <input
-          type="text"
-          id="username"
-          bind:value={username}
+          type="email"
+          id="email"
+          bind:value={email}
           class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
           required
         />
@@ -73,3 +73,4 @@
     </form>
   </div>
 </div>
+

@@ -1,21 +1,37 @@
 {
-  "extends": "../../tsconfig.json",
-  "compilerOptions": {
-    "moduleResolution": "bundler",
-    "module": "esnext",
-    "target": "esnext",
-    "lib": ["esnext", "dom", "dom.iterable"],
-    "jsx": "preserve",
-    "allowJs": true,
-    "checkJs": true,
-    "esModuleInterop": true,
-    "forceConsistentCasingInFileNames": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "sourceMap": true,
-    "strict": true,
-    "outDir": ".svelte-kit/tsconfig"
-  },
-  "include": ["src/**/*.d.ts", "src/**/*.js", "src/**/*.ts", "src/**/*.svelte"],
-  "exclude": ["node_modules"]
+	"extends": "../tsconfig.json", // Extend from the monorepo root tsconfig
+	"compilerOptions": {
+		"baseUrl": ".", // Ensure baseUrl is set correctly for frontend context
+		"paths": {
+			"$lib": ["./src/lib"],
+			"$lib/*": ["./src/lib/*"],
+			"$app/*": ["./.svelte-kit/types/*"], // Include SvelteKit types directly
+			"$env": ["./.svelte-kit/ambient.d.ts"], // SvelteKit environment types
+			"$env/*": ["./.svelte-kit/ambient.d.ts"] // SvelteKit environment types
+		},
+		"moduleResolution": "bundler",
+		"module": "esnext",
+		"target": "esnext",
+		"lib": ["esnext", "dom", "dom.iterable"],
+		"jsx": "preserve",
+		"allowJs": true,
+		"checkJs": true,
+		"esModuleInterop": true,
+		"forceConsistentCasingInFileNames": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"sourceMap": true,
+		"strict": true,
+		"outDir": ".svelte-kit/tsconfig"
+	},
+	"include": [
+		"src/**/*.d.ts", 
+		"src/**/*.js", 
+		"src/**/*.ts", 
+		"src/**/*.svelte", 
+		".svelte-kit/ambient.d.ts", 
+		".svelte-kit/non-ambient.d.ts",
+		"./.svelte-kit/types/**/*.d.ts" // Ensure all SvelteKit generated types are included
+	],
+	"exclude": ["node_modules"]
 }

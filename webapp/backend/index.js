@@ -8,7 +8,7 @@ const fastify = Fastify({
 });
 
 fastify.register(prismaPlugin);
-fastify.register(authRoutes, { prefix: '/auth' });
+fastify.register(authRoutes, { prefix: '/api/auth' });
 fastify.register(sessionRoutes, { prefix: '/api' });
 
 // Declare a route
